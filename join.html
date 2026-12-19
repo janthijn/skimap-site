@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Uitnodiging · Schnaps du</title>
+<style>
+:root { --bg:#f6f8fa; --fg:#14202b; --muted:#5b6b78; --accent:#1b5f8f; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f161d; --fg:#e6edf3; --muted:#9aa8b4; --accent:#7cb8e6; --card:#17212b; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width:28rem; margin:0 auto; padding:2.5rem max(16px, env(safe-area-inset-left)) 3rem; display:grid; gap:1rem; }
+h1 { margin:0; font-size:1.6rem; } p { margin:0; } .muted { color:var(--muted); font-size:.95rem; }
+.open { display:block; text-align:center; padding:1rem; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; font-size:1.1rem; text-decoration:none; }
+.card { background:var(--card); border-radius:14px; padding:1rem; display:grid; gap:.5rem; }
+a { color:var(--accent); } [hidden] { display:none !important; }
+</style>
+</head>
+<body><main>
+<h1>Doe mee in Schnaps du</h1>
+<p id="intro">Je bent uitgenodigd voor een skigroep. Tik op de knop om mee te doen.</p>
+<a class="open" id="open" href="#">Open in Schnaps du</a>
+<div class="card">
+  <b>Heb je de app nog niet?</b>
+  <p>iPhone: <a href="https://apps.apple.com/app/id6832582585">download Schnaps du in de App Store</a>. Android: vraag de link naar de app aan wie je uitnodigde.</p>
+  <p class="muted">Kom daarna terug naar dit bericht en tik nog eens op de link.</p>
+</div>
+<p class="muted">De uitnodiging blijft op je telefoon: deze pagina stuurt hem nergens heen. Werkt de knop niet, open dan Schnaps du, kies "Ik heb een uitnodiging" en plak het hele bericht.</p>
+</main>
+<script>
+// The invite token is in the part after "#": browsers never send that to the server.
+(function () {
+  var t = (location.hash || '').slice(1);
+  var btn = document.getElementById('open');
+  if (!/^[A-Za-z0-9_-]{40,64}$/.test(t)) {
+    document.getElementById('intro').textContent = 'Deze link is niet compleet. Vraag een nieuwe uitnodiging aan wie je uitnodigde.';
+    btn.hidden = true;
+    return;
+  }
+  var app = 'skimap://join/' + t;
+  btn.href = app;
+  // try straight away; when the app is not installed nothing happens and the page stays
+  setTimeout(function () { location.href = app; }, 150);
+})();
+</script>
+</body></html>
