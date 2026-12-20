@@ -6,46 +6,61 @@
 <meta name="robots" content="noindex">
 <title>Uitnodiging · Schnaps du</title>
 <style>
-:root { --bg:#f6f8fa; --fg:#14202b; --muted:#5b6b78; --accent:#1b5f8f; --card:#fff; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0f161d; --fg:#e6edf3; --muted:#9aa8b4; --accent:#7cb8e6; --card:#17212b; } }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width:28rem; margin:0 auto; padding:2.5rem max(16px, env(safe-area-inset-left)) 3rem; display:grid; gap:1rem; }
-h1 { margin:0; font-size:1.6rem; } p { margin:0; } .muted { color:var(--muted); font-size:.95rem; }
-.open { display:block; text-align:center; padding:1rem; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; font-size:1.1rem; text-decoration:none; }
-.card { background:var(--card); border-radius:14px; padding:1rem; display:grid; gap:.5rem; }
+:root { --bg:#f6f8fa; --fg:#14202b; --muted:#5b6b78; --accent:#1b5f8f; --accent2:#e7f0f7; --card:#fff; --line:#d9e2ea; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f161d; --fg:#e6edf3; --muted:#9aa8b4; --accent:#3d8fd0; --accent2:#1b2a38; --card:#17212b; --line:#2a3a48; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width:28rem; margin:0 auto; padding:2rem max(16px, env(safe-area-inset-left)) 3rem; display:grid; gap:1.1rem; }
+h1 { margin:0; font-size:1.7rem; line-height:1.2; text-wrap:balance; } p { margin:0; }
+.muted { color:var(--muted); font-size:.92rem; }
+.step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.1rem; display:grid; gap:.75rem; }
+.step h2 { margin:0; font-size:1.1rem; display:flex; gap:.6rem; align-items:center; }
+.num { width:1.8rem; height:1.8rem; border-radius:50%; background:var(--accent); color:#fff; display:inline-grid; place-items:center; font-size:1rem; flex:none; }
+.btn { display:block; text-align:center; padding:1rem; border-radius:14px; font-weight:700; font-size:1.1rem; text-decoration:none; }
+.primary { background:var(--accent); color:#fff; }
+.secondary { background:var(--accent2); color:var(--accent); }
 a { color:var(--accent); } [hidden] { display:none !important; }
 </style>
 </head>
 <body><main>
-<h1>Doe mee in Schnaps du</h1>
-<p id="intro">Je bent uitgenodigd voor een skigroep. Tik op de knop om mee te doen.</p>
-<a class="open" id="open" href="#">Open in Schnaps du</a>
-<div class="card">
-  <b>Heb je de app nog niet?</b>
-  <p>iPhone: <a href="https://apps.apple.com/app/id6832582585">download Schnaps du in de App Store</a>. Android: <a href="https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279">download de Android-app</a> (open de pagina, tik op Install of scan de QR-code, en sta installeren uit deze bron toe).</p>
-  <p class="muted">Kom daarna terug naar dit bericht en tik nog eens op de link.</p>
-</div>
-<p class="muted">De uitnodiging blijft op je telefoon: deze pagina stuurt hem nergens heen. Werkt de knop niet, open dan Schnaps du, kies "Ik heb een uitnodiging" en plak het hele bericht.</p>
+<h1>Je bent uitgenodigd voor een skigroep in Schnaps du</h1>
+<p id="intro">Zie op de kaart waar je groep op de berg is, en spreek samen af.</p>
+<p id="auto" class="muted" hidden>Heb je de app al? Dan gaat hij nu vanzelf open met je uitnodiging.</p>
+
+<section class="step" id="s1">
+  <h2><span class="num">1</span>Download de app</h2>
+  <a class="btn primary" id="ios" href="https://apps.apple.com/app/id6832582585">Download in de App Store</a>
+  <a class="btn primary" id="android" href="https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279">Download de Android-app</a>
+  <p class="muted" id="androidHint">Android: de app staat niet in de Play Store. Tik op de knop, kies op de pagina die opent <b>Install</b>, en sta installeren "uit deze bron" toe als je telefoon daarom vraagt.</p>
+</section>
+
+<section class="step" id="s2">
+  <h2><span class="num">2</span>Doe mee met de groep</h2>
+  <p>Is de app geïnstalleerd? Tik dan hier, of tik nog eens op de link in het bericht.</p>
+  <a class="btn secondary" id="open" href="#">Open mijn uitnodiging in de app</a>
+</section>
+
+<p class="muted">De uitnodiging blijft op je telefoon: deze pagina stuurt hem nergens heen. Lukt het niet, open dan Schnaps du, kies "Ik heb een uitnodiging" en plak het hele bericht.</p>
 </main>
 <script>
 // The invite token is in the part after "#": browsers never send that to the server.
 (function () {
   var t = (location.hash || '').slice(1);
-  var btn = document.getElementById('open');
+  var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  // only the download that fits this phone; on a computer both
+  if (android) document.getElementById('ios').hidden = true;
+  if (ios) { document.getElementById('android').hidden = true; document.getElementById('androidHint').hidden = true; }
   if (!/^[A-Za-z0-9_-]{40,64}$/.test(t)) {
     document.getElementById('intro').textContent = 'Deze link is niet compleet. Vraag een nieuwe uitnodiging aan wie je uitnodigde.';
-    btn.hidden = true;
+    document.getElementById('s2').hidden = true;
     return;
   }
   var app = 'skimap://join/' + t;
-  var android = /Android/i.test(navigator.userAgent);
-  // Android/Chrome: an intent link opens the app when it is installed, otherwise the download page of the APK
-  // (a plain skimap:// link would then do nothing at all)
-  btn.href = android
+  // Android/Chrome: an intent link opens the app when it is installed, otherwise the download page of the https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279
+  document.getElementById('open').href = android
     ? 'intent://join/' + t + '#Intent;scheme=skimap;package=nl.janthijn.skimap;S.browser_fallback_url=' + encodeURIComponent('https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279') + ';end'
     : app;
-  // iPhone: try straight away. Android browsers only allow it after a tap, so there the button does it.
-  if (!android) setTimeout(function () { location.href = app; }, 150);
+  // iPhone: open the app straight away when it is there; Android only allows that after a tap (step 2)
+  if (ios) { document.getElementById('auto').hidden = false; setTimeout(function () { location.href = app; }, 150); }
 })();
 </script>
 </body></html>
