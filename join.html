@@ -29,7 +29,7 @@ a { color:var(--accent); } [hidden] { display:none !important; }
 <section class="step" id="s1">
   <h2><span class="num">1</span>Download de app</h2>
   <a class="btn primary" id="ios" href="https://apps.apple.com/app/id6832582585">Download in de App Store</a>
-  <a class="btn primary" id="android" href="https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279">Download de Android-app</a>
+  <a class="btn primary" id="android" href="https://expo.dev/accounts/janthijn/projects/skimap/builds/8b0dd4dd-9dd4-4eb4-aa86-ea5492258488">Download de Android-app</a>
   <p class="muted" id="androidHint">Android: de app staat niet in de Play Store. Tik op de knop, kies op de pagina die opent <b>Install</b>, en sta installeren "uit deze bron" toe als je telefoon daarom vraagt.</p>
 </section>
 
@@ -55,9 +55,9 @@ a { color:var(--accent); } [hidden] { display:none !important; }
     return;
   }
   var app = 'skimap://join/' + t;
-  // Android/Chrome: an intent link opens the app when it is installed, otherwise the download page of the https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279
+  // Android/Chrome: an intent link opens the app when it is installed, otherwise the download page of the https://expo.dev/accounts/janthijn/projects/skimap/builds/8b0dd4dd-9dd4-4eb4-aa86-ea5492258488
   document.getElementById('open').href = android
-    ? 'intent://join/' + t + '#Intent;scheme=skimap;package=nl.janthijn.skimap;S.browser_fallback_url=' + encodeURIComponent('https://expo.dev/accounts/janthijn/projects/skimap/builds/738bffdf-d089-4ed1-b229-30c82e439279') + ';end'
+    ? 'intent://join/' + t + '#Intent;scheme=skimap;package=nl.janthijn.skimap;S.browser_fallback_url=' + encodeURIComponent('https://expo.dev/accounts/janthijn/projects/skimap/builds/8b0dd4dd-9dd4-4eb4-aa86-ea5492258488') + ';end'
     : app;
   // iPhone: open the app straight away when it is there; Android only allows that after a tap (step 2)
   if (ios) { document.getElementById('auto').hidden = false; setTimeout(function () { location.href = app; }, 150); }
